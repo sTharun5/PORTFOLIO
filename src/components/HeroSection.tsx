@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { ArrowRight, FileText, MapPin } from 'lucide-react';
@@ -9,6 +9,26 @@ import { ResumeModal } from './ResumeModal';
 
 export const HeroSection = () => {
   const [resumeOpen, setResumeOpen] = useState(false);
+  const [istTime, setIstTime] = useState('');
+
+  useEffect(() => {
+    const updateClock = () => {
+      try {
+        const formatted = new Intl.DateTimeFormat('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false,
+        }).format(new Date());
+        setIstTime(`${formatted} IST`);
+      } catch {
+        setIstTime('IST');
+      }
+    };
+    updateClock();
+    const timer = setInterval(updateClock, 30000);
+    return () => clearInterval(timer);
+  }, []);
 
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
@@ -161,7 +181,7 @@ export const HeroSection = () => {
                       </p>
                       <p className="text-[10px] font-mono tracking-[0.1em] text-[#4a5070] flex items-center gap-1 mt-0.5">
                         <MapPin size={10} className="text-[#e7472b]" />
-                        Bengaluru &amp; Tamil Nadu, IN
+                        Coimbatore, IN{istTime ? ` · ${istTime}` : ''}
                       </p>
                     </div>
                     <span className="font-typewriter text-lg text-[#2f355c]/75 leading-none">

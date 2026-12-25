@@ -1,16 +1,19 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, FileText, Github, Linkedin, Mail } from 'lucide-react';
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
+import { Menu, X, FileText, Github, Linkedin, Mail, Search } from 'lucide-react';
 import { NAV_ITEMS, PERSONAL_INFO } from '@/lib/data';
 import { cn } from '@/lib/utils';
 import { ResumeModal } from './ResumeModal';
+import { CommandPalette } from './CommandPalette';
 
 export const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 220, damping: 32, restDelta: 0.001 });
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 24);
@@ -66,6 +69,16 @@ export const Navbar = () => {
             ))}
 
             <button
+              onClick={() => window.dispatchEvent(new Event('open-command-palette'))}
+              className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-[#2f355c]/20 hover:border-[#e7472b] text-[#4a5070] hover:text-[#e7472b] rounded-[2px] text-[10px] font-mono tracking-[0.12em] transition-colors cursor-pointer"
+              aria-label="Open quick command palette"
+              title="Quick Jump (⌘K / Ctrl+K)"
+            >
+              <Search size={11} />
+              <span>⌘K</span>
+            </button>
+
+            <button
               onClick={() => setResumeOpen(true)}
               className="flex items-center gap-2 px-4 py-2 border border-[#2f355c]/30 text-[#2f355c] hover:border-[#e7472b] hover:text-[#e7472b] rounded-[2px] text-[11px] font-mono uppercase tracking-[0.18em] transition-all cursor-pointer"
             >
@@ -76,6 +89,16 @@ export const Navbar = () => {
 
           {/* Mobile Action Controls */}
           <div className="flex items-center gap-2.5 md:hidden">
+            <button
+              onClick={() => window.dispatchEvent(new Event('open-command-palette'))}
+              className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-[#2f355c]/20 hover:border-[#e7472b] text-[#4a5070] hover:text-[#e7472b] rounded-[2px] text-[10px] font-mono tracking-[0.12em] transition-colors cursor-pointer"
+              aria-label="Open quick command palette"
+              title="Quick Jump (⌘K / Ctrl+K)"
+            >
+              <Search size={11} />
+              <span>⌘K</span>
+            </button>
+
             <button
               onClick={() => setResumeOpen(true)}
               className="px-3 py-1.5 border border-[#2f355c]/25 text-[#2f355c] text-[11px] font-mono uppercase tracking-widest rounded-[2px] flex items-center gap-1.5"
@@ -145,9 +168,16 @@ export const Navbar = () => {
             </motion.div>
           )}
         </AnimatePresence>
+        {/* Hairline Scroll Progress Reading Bar */}
+        <motion.div
+          aria-hidden="true"
+          style={{ scaleX, transformOrigin: '0% 50%' }}
+          className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#e7472b] pointer-events-none"
+        />
       </header>
 
       <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
+      <CommandPalette onOpenResume={() => setResumeOpen(true)} />
     </>
   );
 };

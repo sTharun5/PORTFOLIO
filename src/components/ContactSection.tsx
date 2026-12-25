@@ -122,7 +122,7 @@ export const ContactSection = () => {
 
               <div className="flex items-center gap-3 text-sm font-light text-[#4a5070]">
                 <MapPin size={16} className="text-[#2f355c]/60 shrink-0" />
-                <span>Bengaluru &amp; Tamil Nadu, India · Open to Relocation</span>
+                <span>Coimbatore, Tamil Nadu, India · Open to Relocation</span>
               </div>
             </div>
           </div>
