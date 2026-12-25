@@ -11,7 +11,7 @@ export const KNOWLEDGE_BASE: KnowledgeChunk[] = [
       'aptean', 'tlx', 'internship', 't-sql', 'sql server', 'stored procedures', 
       'synchronization', 'pipeline', 'data engineering', 'daily sync', 'batch'
     ],
-    content: `At Aptean (Transportation & Logistics division / TLX), Tharun S serves as a Data Engineering Intern. He engineered and rigorously tested enterprise-grade T-SQL stored procedures executing automated daily data synchronization across production datasets. His work ensures consistent operational state across complex supply chain data models with transactional integrity.`,
+    content: `At Aptean (Transportation & Logistics division / TLX, Coimbatore office), Tharun S serves as a Data Engineering Intern. He engineered and rigorously tested enterprise-grade T-SQL stored procedures executing automated daily data synchronization across production datasets. His work ensures consistent operational state across complex supply chain data models with transactional integrity.`,
     sourceUrl: 'https://linkedin.com/in/tharuntech',
     sourceType: 'linkedin'
   },
@@ -224,7 +224,7 @@ export const KNOWLEDGE_BASE: KnowledgeChunk[] = [
       'contact', 'email', 'phone', 'linkedin', 'github', 'leetcode', 
       'hire', 'resume', 'availability', 'location'
     ],
-    content: `Full Name: Tharun S | Email: stharun612@gmail.com | Phone: +91 7418774959 | Location: Tamil Nadu & Karnataka, India (Open to Relocation) | Availability: Open for Full-Time Data Engineering & GenAI roles (Class of 2026) | LinkedIn: https://linkedin.com/in/tharuntech | GitHub: https://github.com/sTharun5 | LeetCode: https://leetcode.com/u/user3651Q/ (300+ Problems Solved).`,
+    content: `Full Name: Tharun S | Email: stharun612@gmail.com | Phone: +91 7418774959 | Office / Current Location: Coimbatore, Tamil Nadu, India (Open to Relocation) | Availability: Open for Full-Time Data Engineering & GenAI roles (Class of 2026) | LinkedIn: https://linkedin.com/in/tharuntech | GitHub: https://github.com/sTharun5 | LeetCode: https://leetcode.com/u/user3651Q/ (300+ Problems Solved).`,
     sourceUrl: 'https://linkedin.com/in/tharuntech',
     sourceType: 'linkedin'
   }

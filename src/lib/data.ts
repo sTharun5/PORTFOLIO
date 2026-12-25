@@ -13,7 +13,7 @@ export const PERSONAL_INFO = {
   email: 'stharun612@gmail.com',
   phone: '+91 7418774959',
   phoneFormatted: '+91 74187 74959',
-  location: 'Tamil Nadu & Karnataka, India',
+  location: 'Coimbatore, Tamil Nadu, India',
   availability: 'Available for Full-Time Roles (Class of 2026)',
   github: 'https://github.com/sTharun5',
   linkedin: 'https://linkedin.com/in/tharuntech',
@@ -35,7 +35,7 @@ export const EXPERIENCE = [
   {
     role: 'Data Engineering Intern',
     company: 'Aptean (TLX)',
-    location: 'Bangalore, India',
+    location: 'Coimbatore, India',
     period: '2026 – Present',
     type: 'Internship • Active Position',
     department: 'Transportation & Logistics (TLX)',
