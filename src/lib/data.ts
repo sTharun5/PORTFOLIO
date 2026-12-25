@@ -24,11 +24,10 @@ export const PERSONAL_INFO = {
 };
 
 export const NAV_ITEMS = [
-  { label: 'Experience', id: 'experience' },
   { label: 'Skills', id: 'skills' },
-  { label: 'Projects', id: 'projects' },
-  { label: 'Leadership & Certs', id: 'credentials' },
-  { label: 'Education', id: 'education' },
+  { label: 'My Work', id: 'projects' },
+  { label: 'Experience', id: 'experience' },
+  { label: 'Credentials', id: 'credentials' },
   { label: 'Contact', id: 'contact' }
 ];
 

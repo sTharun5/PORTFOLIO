@@ -2,10 +2,7 @@
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  X, Printer, Mail, Phone, Linkedin, 
-  Check, Copy, FileText
-} from 'lucide-react';
+import { X, Printer, Mail, Phone, Linkedin, Check, Copy, FileText } from 'lucide-react';
 import { PERSONAL_INFO, EXPERIENCE, FEATURED_PROJECTS } from '@/lib/data';
 
 interface ResumeModalProps {
@@ -29,49 +26,56 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6">
-          {/* Backdrop */}
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Official Resume"
+          className="fixed inset-0 z-[10000] flex items-center justify-center p-3 sm:p-8"
+        >
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-black/85 backdrop-blur-md"
+            className="absolute inset-0 bg-[#2f355c]/65 backdrop-blur-sm"
           />
 
-          {/* Modal Container */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            initial={{ opacity: 0, scale: 0.96, y: 18 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            className="relative w-full max-w-4xl max-h-[92vh] bg-[#0E131F] border border-slate-700/80 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-slate-200"
+            exit={{ opacity: 0, scale: 0.96, y: 18 }}
+            transition={{ type: 'spring', damping: 28, stiffness: 320 }}
+            className="relative w-full max-w-4xl max-h-[92vh] bg-white border border-[#2f355c]/25 rounded-[2px] shadow-2xl flex flex-col overflow-hidden text-[#2f355c]"
           >
             {/* Header Toolbar */}
-            <div className="flex items-center justify-between px-6 py-4 bg-slate-900/95 border-b border-slate-800 shrink-0">
+            <div className="no-print flex items-center justify-between px-6 py-4 bg-[#f7f5f1] border-b border-[#2f355c]/14 shrink-0">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
-                  <FileText size={18} />
+                <div className="w-8 h-8 rounded-[2px] bg-[#2f355c] flex items-center justify-center text-white">
+                  <FileText size={16} />
                 </div>
                 <div>
-                  <h3 className="font-bold text-white text-sm sm:text-base tracking-tight">Tharun S — Official Resume</h3>
-                  <p className="text-xs text-slate-400 font-mono">Data Engineering & GenAI Systems</p>
+                  <h3 className="font-bold text-[#2f355c] text-sm tracking-[0.04em]">
+                    Tharun S — Official Resume
+                  </h3>
+                  <p className="text-[11px] text-[#4a5070] font-mono">
+                    Data Engineering &amp; GenAI Systems
+                  </p>
                 </div>
               </div>
 
               <div className="flex items-center gap-2">
                 <button
                   onClick={handlePrint}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-md transition-all"
+                  className="btn-editorial-primary flex items-center gap-1.5 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.16em] cursor-pointer"
                   title="Print or Save as PDF"
                 >
-                  <Printer size={14} />
-                  <span className="hidden sm:inline">Print / Save PDF</span>
+                  <Printer size={13} />
+                  <span className="hidden sm:inline">Print / PDF</span>
                 </button>
                 <button
                   onClick={onClose}
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
-                  aria-label="Close modal"
+                  className="p-2 text-[#2f355c] hover:text-[#e7472b] transition-colors cursor-pointer"
+                  aria-label="Close resume modal"
                 >
                   <X size={20} />
                 </button>
@@ -79,127 +83,116 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
             </div>
 
             {/* Scrollable Printable Document */}
-            <div className="flex-1 overflow-y-auto p-6 sm:p-10 space-y-8 text-sm leading-relaxed custom-scrollbar">
-              
-              {/* Document Header */}
-              <div className="text-center pb-6 border-b border-slate-800">
-                <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight uppercase mb-2">
+            <div className="flex-1 overflow-y-auto p-6 sm:p-10 space-y-7 text-sm leading-relaxed custom-scrollbar bg-white">
+              <div className="text-center pb-5 border-b-2 border-[#2f355c]">
+                <h1 className="text-3xl sm:text-4xl font-bold text-[#2f355c] tracking-[0.12em] uppercase mb-2">
                   {PERSONAL_INFO.name}
                 </h1>
-                <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-slate-300 font-mono">
+                <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-[#4a5070] font-mono">
                   <span className="flex items-center gap-1">
-                    <Phone size={12} className="text-indigo-400" /> {PERSONAL_INFO.phoneFormatted}
+                    <Phone size={12} className="text-[#e7472b]" /> {PERSONAL_INFO.phoneFormatted}
                   </span>
                   <span>•</span>
-                  <button 
+                  <button
                     onClick={handleCopyEmail}
-                    className="flex items-center gap-1 hover:text-white transition-colors text-indigo-300 underline underline-offset-2"
+                    className="flex items-center gap-1 hover:text-[#e7472b] transition-colors text-[#2f355c] underline underline-offset-2 cursor-pointer"
                   >
-                    <Mail size={12} className="text-indigo-400" /> {PERSONAL_INFO.email}
-                    {copiedEmail ? <Check size={12} className="text-emerald-400" /> : <Copy size={11} />}
+                    <Mail size={12} className="text-[#e7472b]" /> {PERSONAL_INFO.email}
+                    {copiedEmail ? <Check size={12} className="text-emerald-600" /> : <Copy size={11} />}
                   </button>
                   <span>•</span>
-                  <a 
-                    href={PERSONAL_INFO.linkedin} 
-                    target="_blank" 
-                    rel="noreferrer" 
-                    className="flex items-center gap-1 hover:text-white transition-colors text-indigo-300"
+                  <a
+                    href={PERSONAL_INFO.linkedin}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-1 hover:text-[#e7472b] transition-colors text-[#2f355c]"
                   >
-                    <Linkedin size={12} className="text-indigo-400" /> linkedin.com/in/tharuntech
+                    <Linkedin size={12} className="text-[#e7472b]" /> linkedin.com/in/tharuntech
                   </a>
                   <span>•</span>
-                  <a 
-                    href={PERSONAL_INFO.github} 
-                    target="_blank" 
-                    rel="noreferrer" 
-                    className="flex items-center gap-1 hover:text-white transition-colors text-indigo-300"
+                  <a
+                    href={PERSONAL_INFO.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:text-[#e7472b] transition-colors text-[#2f355c]"
                   >
                     github.com/sTharun5
                   </a>
                 </div>
               </div>
 
-              {/* Professional Summary */}
               <section>
-                <h2 className="text-xs font-mono font-black uppercase tracking-[0.25em] text-indigo-400 mb-2.5 pb-1 border-b border-indigo-500/20">
+                <h2 className="text-[11px] font-mono font-bold uppercase tracking-[0.24em] text-[#e7472b] mb-2.5 pb-1 border-b border-[#2f355c]/15">
                   Professional Summary
                 </h2>
-                <p className="text-slate-300 text-sm leading-relaxed">
+                <p className="text-[#2f355c]/90 text-sm leading-relaxed font-light">
                   {PERSONAL_INFO.summary}
                 </p>
               </section>
 
-              {/* Experience */}
               <section>
-                <h2 className="text-xs font-mono font-black uppercase tracking-[0.25em] text-indigo-400 mb-3 pb-1 border-b border-indigo-500/20">
+                <h2 className="text-[11px] font-mono font-bold uppercase tracking-[0.24em] text-[#e7472b] mb-3 pb-1 border-b border-[#2f355c]/15">
                   Professional Experience
                 </h2>
                 {EXPERIENCE.map((exp, idx) => (
-                  <div key={idx} className="space-y-3">
+                  <div key={idx} className="space-y-2.5">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between">
-                      <div className="font-bold text-white text-base">
-                        {exp.role} <span className="text-indigo-400">|</span> <span className="text-slate-200">{exp.company}</span>
+                      <div className="font-bold text-[#2f355c] text-base">
+                        {exp.role} <span className="text-[#e7472b]">|</span> {exp.company}
                       </div>
-                      <div className="font-mono text-xs text-indigo-300">{exp.period}</div>
+                      <div className="font-mono text-xs text-[#4a5070]">{exp.period}</div>
                     </div>
-
-                    <ul className="space-y-2 text-slate-300 text-xs sm:text-sm list-disc pl-5">
-                      {exp.impactAreas.flatMap(area => area.points).map((point, pIdx) => (
-                        <li key={pIdx} className="leading-relaxed">
-                          {point}
-                        </li>
-                      ))}
+                    <ul className="space-y-1.5 text-[#2f355c]/85 text-xs sm:text-sm list-disc pl-5 font-light">
+                      {exp.impactAreas
+                        .flatMap((area) => area.points)
+                        .map((point, pIdx) => (
+                          <li key={pIdx} className="leading-relaxed">
+                            {point}
+                          </li>
+                        ))}
                     </ul>
                   </div>
                 ))}
               </section>
 
-              {/* Technical Skills */}
               <section>
-                <h2 className="text-xs font-mono font-black uppercase tracking-[0.25em] text-indigo-400 mb-2.5 pb-1 border-b border-indigo-500/20">
+                <h2 className="text-[11px] font-mono font-bold uppercase tracking-[0.24em] text-[#e7472b] mb-2.5 pb-1 border-b border-[#2f355c]/15">
                   Technical Skills
                 </h2>
-                <div className="space-y-1.5 text-xs sm:text-sm">
+                <div className="space-y-1.5 text-xs sm:text-sm font-light text-[#2f355c]/90">
                   <div>
-                    <strong className="text-white font-semibold">Data Engineering:</strong>{' '}
-                    <span className="text-slate-300">
-                      SQL Server, T-SQL, Stored Procedures, Database Views, Data Synchronization, Joins, Indexing, Query Optimization, Data Validation
-                    </span>
+                    <strong className="font-semibold text-[#2f355c]">Data Engineering:</strong>{' '}
+                    SQL Server, T-SQL, Stored Procedures, Database Views, Data Synchronization, Joins, Indexing, Query Optimization, Data Validation
                   </div>
                   <div>
-                    <strong className="text-white font-semibold">Data & Platforms:</strong>{' '}
-                    <span className="text-slate-300">Microsoft Fabric, AWS (EC2, S3, RDS MySQL)</span>
+                    <strong className="font-semibold text-[#2f355c]">Data &amp; Platforms:</strong>{' '}
+                    Microsoft Fabric, AWS (EC2, S3, RDS MySQL)
                   </div>
                   <div>
-                    <strong className="text-white font-semibold">GenAI & Integration:</strong>{' '}
-                    <span className="text-slate-300">
-                      Model Context Protocol (MCP), AI Agents, GenAI Scenarios, Prompt and Business-Rule Design, RapidOCR, ONNX Runtime
-                    </span>
+                    <strong className="font-semibold text-[#2f355c]">GenAI &amp; Integration:</strong>{' '}
+                    Model Context Protocol (MCP), AI Agents, GenAI Scenarios, Prompt and Business-Rule Design, RapidOCR, ONNX Runtime
                   </div>
                   <div>
-                    <strong className="text-white font-semibold">Programming & Tools:</strong>{' '}
-                    <span className="text-slate-300">Python, Java, MySQL, JDBC, React.js, Node.js, Express.js, GitHub</span>
+                    <strong className="font-semibold text-[#2f355c]">Programming &amp; Tools:</strong>{' '}
+                    Python, Java, MySQL, JDBC, React.js, Node.js, Express.js, GitHub
                   </div>
                 </div>
               </section>
 
-              {/* Key Projects */}
               <section>
-                <h2 className="text-xs font-mono font-black uppercase tracking-[0.25em] text-indigo-400 mb-3 pb-1 border-b border-indigo-500/20">
+                <h2 className="text-[11px] font-mono font-bold uppercase tracking-[0.24em] text-[#e7472b] mb-3 pb-1 border-b border-[#2f355c]/15">
                   Key Engineering Projects
                 </h2>
                 <div className="space-y-4">
                   {FEATURED_PROJECTS.map((proj, idx) => (
-                    <div key={idx} className="space-y-1.5">
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between">
-                        <span className="font-bold text-white text-sm">
-                          {proj.title}{' '}
-                          <span className="font-mono text-xs font-normal text-indigo-400">
-                            | {proj.stack.join(', ')}
-                          </span>
+                    <div key={idx} className="space-y-1">
+                      <div className="font-bold text-[#2f355c] text-sm">
+                        {proj.title}{' '}
+                        <span className="font-mono text-xs font-normal text-[#4a5070]">
+                          | {proj.stack.join(', ')}
                         </span>
                       </div>
-                      <ul className="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-300">
+                      <ul className="list-disc pl-5 space-y-1 text-xs sm:text-sm text-[#2f355c]/85 font-light">
                         {proj.highlights.map((h, hIdx) => (
                           <li key={hIdx}>{h}</li>
                         ))}
@@ -209,47 +202,45 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                 </div>
               </section>
 
-              {/* Certifications & Leadership */}
               <section>
-                <h2 className="text-xs font-mono font-black uppercase tracking-[0.25em] text-indigo-400 mb-2.5 pb-1 border-b border-indigo-500/20">
-                  Certifications & Leadership
+                <h2 className="text-[11px] font-mono font-bold uppercase tracking-[0.24em] text-[#e7472b] mb-2.5 pb-1 border-b border-[#2f355c]/15">
+                  Certifications &amp; Leadership
                 </h2>
-                <ul className="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-300">
+                <ul className="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-[#2f355c]/85 font-light">
                   <li>
-                    <strong className="text-white">NPTEL Programming in Java</strong> — 97%, Elite + Top 1% among 16,000+ candidates (Jan–Apr 2025, IIT Kharagpur)
+                    <strong className="font-semibold text-[#2f355c]">NPTEL Programming in Java</strong> — 97%, Elite + Top 1% among 16,000+ candidates (Jan–Apr 2025, IIT Kharagpur)
                   </li>
                   <li>
-                    <strong className="text-white">Java Trainer</strong> — Supported junior students preparing for Oracle Java certifications and coding interviews
+                    <strong className="font-semibold text-[#2f355c]">Java Trainer</strong> — Supported junior students preparing for Oracle Java certifications and coding interviews
                   </li>
                   <li>
-                    <strong className="text-white">C Programming Core</strong> — Comprehensive systems programming and memory mastery
+                    <strong className="font-semibold text-[#2f355c]">C Programming Core</strong> — Comprehensive systems programming and memory mastery
                   </li>
                 </ul>
               </section>
 
-              {/* Education */}
               <section>
-                <h2 className="text-xs font-mono font-black uppercase tracking-[0.25em] text-indigo-400 mb-2.5 pb-1 border-b border-indigo-500/20">
+                <h2 className="text-[11px] font-mono font-bold uppercase tracking-[0.24em] text-[#e7472b] mb-2.5 pb-1 border-b border-[#2f355c]/15">
                   Education
                 </h2>
-                <div className="space-y-2 text-xs sm:text-sm text-slate-300">
+                <div className="space-y-2 text-xs sm:text-sm text-[#2f355c]/90 font-light">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between">
                     <div>
-                      <strong className="text-white">B.Tech, Artificial Intelligence and Data Science</strong> — Bannari Amman Institute of Technology, Sathyamangalam
+                      <strong className="font-semibold text-[#2f355c]">B.Tech, Artificial Intelligence and Data Science</strong> — Bannari Amman Institute of Technology
                     </div>
-                    <div className="font-mono text-xs text-indigo-300">2022 – 2026 | CGPA: 8.95</div>
+                    <div className="font-mono text-xs text-[#e7472b] font-semibold">2022 – 2026 | CGPA: 8.95</div>
                   </div>
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between">
                     <div>
-                      <strong className="text-white">Class XII (Pre-University)</strong> — Alvas PU College, Mangalore
+                      <strong className="font-semibold text-[#2f355c]">Class XII (PCMC)</strong> — Alvas PU College, Mangalore
                     </div>
-                    <div className="font-mono text-xs text-indigo-300">2021 – 2022 | 89%</div>
+                    <div className="font-mono text-xs text-[#4a5070]">2021 – 2022 | 89%</div>
                   </div>
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between">
                     <div>
-                      <strong className="text-white">Class X (CBSE)</strong> — Rotary Central School, Mangalore
+                      <strong className="font-semibold text-[#2f355c]">Class X (CBSE)</strong> — Rotary Central School, Mangalore
                     </div>
-                    <div className="font-mono text-xs text-indigo-300">2019 – 2020 | 80%</div>
+                    <div className="font-mono text-xs text-[#4a5070]">2019 – 2020 | 80%</div>
                   </div>
                 </div>
               </section>

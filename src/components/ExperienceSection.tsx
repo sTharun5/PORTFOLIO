@@ -1,164 +1,345 @@
 'use client';
 
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { 
-  Building2, Calendar, CheckCircle2, Database, Sparkles, 
-  ChevronRight, Zap
-} from 'lucide-react';
-import { TiltCard } from './TiltCard';
-import { EXPERIENCE } from '@/lib/data';
+import React, { useRef, useState } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { Building2, GraduationCap, Award, CheckCircle2, ChevronRight, Zap } from 'lucide-react';
+import { EXPERIENCE, EDUCATION, LEADERSHIP } from '@/lib/data';
+
+interface Milestone {
+  year: string;
+  range: string;
+  title: string;
+  org: string;
+  location: string;
+  badge: string;
+  summary: string;
+  side: 'left' | 'right';
+  icon: 'edu' | 'award' | 'work';
+  isCurrent?: boolean;
+}
+
+const TIMELINE_MILESTONES: Milestone[] = [
+  {
+    year: '2019',
+    range: '2019 – 2020',
+    title: 'Class X (CBSE Secondary)',
+    org: EDUCATION[2].institution,
+    location: EDUCATION[2].location,
+    badge: '80% · First Class',
+    summary: 'Built strong analytical foundations in Mathematics, Science, and logical reasoning.',
+    side: 'right',
+    icon: 'edu',
+  },
+  {
+    year: '2021',
+    range: '2021 – 2022',
+    title: 'Class XII (PCMC)',
+    org: EDUCATION[1].institution,
+    location: EDUCATION[1].location,
+    badge: '89% · Distinction',
+    summary: 'Focused on Physics, Chemistry, Mathematics, and Computer Science.',
+    side: 'left',
+    icon: 'edu',
+  },
+  {
+    year: '2022',
+    range: '2022 – 2026',
+    title: 'B.Tech AI & Data Science',
+    org: EDUCATION[0].institution,
+    location: EDUCATION[0].location,
+    badge: 'CGPA 8.95 / 10.0',
+    summary: 'First Class with Distinction specializing in Databases, Distributed Pipelines, and ML Engineering.',
+    side: 'right',
+    icon: 'edu',
+  },
+  {
+    year: '2025',
+    range: '2024 – 2025',
+    title: 'Java Trainer & NPTEL Top 1%',
+    org: 'BIT & IIT Kharagpur',
+    location: 'National Honor · 97%',
+    badge: 'Top 1% / 16,040',
+    summary: LEADERSHIP[0].description,
+    side: 'left',
+    icon: 'award',
+  },
+  {
+    year: '2026',
+    range: EXPERIENCE[0].period,
+    title: EXPERIENCE[0].role,
+    org: EXPERIENCE[0].company,
+    location: EXPERIENCE[0].location,
+    badge: 'Active Role',
+    summary: EXPERIENCE[0].description,
+    side: 'right',
+    icon: 'work',
+    isCurrent: true,
+  },
+];
 
 export const ExperienceSection = () => {
-  const [activeTab, setActiveTab] = useState<number>(0);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [activeTab, setActiveTab] = useState(0);
+  const exp = EXPERIENCE[0];
+
+  const { scrollYProgress } = useScroll({
+    target: trackRef,
+    offset: ['start 75%', 'end 65%'],
+  });
+  const lineScaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   return (
-    <motion.section 
-      id="experience" 
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.6 }}
-      className="max-w-7xl mx-auto px-6 py-14"
+    <section
+      id="experience"
+      className="w-full bg-graph-paper py-20 sm:py-28 border-y border-[#2f355c]/10 relative overflow-x-clip"
     >
-      {/* Section Header */}
-      <div className="flex flex-col gap-2 mb-10">
-        <div className="flex items-center gap-3">
-          <span className="text-indigo-400 text-xs font-mono uppercase tracking-[0.3em]">
-            Industry Track
-          </span>
-          <span className="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-[10px] font-mono uppercase tracking-wider border border-emerald-500/20 flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            Current Role
-          </span>
-        </div>
-        <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight">
-          Professional Experience
-        </h2>
-        <p className="text-slate-400 text-sm sm:text-base max-w-2xl mt-1">
-          Engineering mission-critical enterprise database architectures and building next-generation GenAI and MCP data integrations.
-        </p>
-      </div>
+      <div className="max-w-[1380px] mx-auto px-6 md:px-12 lg:pl-28 lg:pr-16">
+        {/* Section Heading */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.4 }}
+          className="mb-16 sm:mb-20"
+        >
+          <p className="text-[11px] font-mono uppercase tracking-[0.26em] text-[#e7472b] mb-2">
+            03 / Career &amp; Education
+          </p>
+          <h2 className="text-2xl sm:text-[2rem] font-bold uppercase tracking-[0.16em] text-[#000000] leading-tight">
+            Experience &amp; Journey
+          </h2>
+          <p className="text-sm sm:text-[15px] text-[#4a5070] font-light tracking-[0.03em] max-w-xl mt-3">
+            From foundational CS in Karnataka to engineering enterprise T-SQL &amp; GenAI agent systems at Aptean (TLX).
+          </p>
+        </motion.div>
 
-      <div className="flex flex-col gap-8">
-        {EXPERIENCE.map((exp, idx) => (
-          <TiltCard 
-            key={idx} 
-            className="border-slate-800/80 bg-slate-900/70 group hover:border-indigo-500/40 transition-all duration-700 !p-0 shadow-2xl" 
-            padding="p-7 md:p-12" 
-            isOverflowHidden={false}
-          >
-            {/* Ambient Accent Glow */}
-            <div className="absolute -top-24 -right-24 w-80 h-80 bg-indigo-600/10 rounded-full blur-[100px] z-0 group-hover:bg-indigo-600/20 transition-colors pointer-events-none" />
-            
-            <div className="relative z-10 w-full flex flex-col gap-8">
-              {/* Header: Company, Role & Duration */}
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-800/80">
-                <div className="flex items-start md:items-center gap-5">
-                  <div className="w-16 h-16 rounded-2xl bg-indigo-600/20 border border-indigo-500/30 text-indigo-400 flex items-center justify-center shadow-xl group-hover:scale-105 transition-transform duration-500 shrink-0">
-                    <Database size={30} />
-                  </div>
-                  <div className="flex flex-col">
-                    <div className="flex items-center gap-3 flex-wrap">
-                      <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-                        {exp.role}
-                      </h3>
-                      <span className="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-400 text-[10px] font-mono uppercase tracking-wider border border-indigo-500/20">
-                        {exp.type}
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-2 mt-1.5 text-slate-300 text-sm font-semibold">
-                      <Building2 size={16} className="text-indigo-400" />
-                      <span className="text-indigo-300 font-bold text-base">{exp.company}</span>
-                      <span className="text-slate-500">•</span>
-                      <span className="text-slate-400 text-xs font-mono">{exp.department}</span>
-                    </div>
-                  </div>
-                </div>
+        {/* Precision Architectural Timeline — Guaranteed Dead-Center Dot Alignment */}
+        <div ref={trackRef} className="relative py-2">
+          {/* Desktop Center Spine Guide + Animated Navy Ink Progress Line */}
+          <div
+            aria-hidden="true"
+            className="hidden md:block absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-[2px] bg-[#2f355c]/15"
+          />
+          <motion.div
+            aria-hidden="true"
+            style={{ scaleY: lineScaleY, transformOrigin: 'top' }}
+            className="hidden md:block absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-[2.5px] bg-[#2f355c]"
+          />
 
-                <div className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-950/80 text-slate-200 font-mono text-xs uppercase tracking-wider border border-slate-800 self-start md:self-auto shadow-inner">
-                  <Calendar size={14} className="text-indigo-400" />
-                  <span>{exp.period}</span>
-                </div>
-              </div>
+          {/* Mobile Left Vertical Track */}
+          <div
+            aria-hidden="true"
+            className="md:hidden absolute left-4 top-0 bottom-0 w-[2px] bg-[#2f355c]/20"
+          />
 
-              {/* Summary Description */}
-              <p className="text-slate-300 font-normal text-base sm:text-lg leading-relaxed max-w-4xl">
-                {exp.description}
-              </p>
+          {/* Milestones */}
+          <div className="relative z-10 flex flex-col gap-12 md:gap-16">
+            {TIMELINE_MILESTONES.map((m) => {
+              const Icon =
+                m.icon === 'work' ? Building2 : m.icon === 'award' ? Award : GraduationCap;
+              const isLeft = m.side === 'left';
 
-              {/* Impact Breakdown - Interactive Domain Tabs */}
-              <div className="flex flex-col gap-4">
-                <div className="flex items-center justify-between flex-wrap gap-2">
-                  <span className="text-xs font-mono uppercase tracking-widest text-indigo-400 flex items-center gap-1.5">
-                    <Sparkles size={14} /> Core Engineering Impact Areas
-                  </span>
-                  <span className="text-xs text-slate-500 font-mono">
-                    Explore key accomplishments:
-                  </span>
-                </div>
+              return (
+                <motion.div
+                  key={m.year + m.title}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.45 }}
+                  className="relative grid grid-cols-1 md:grid-cols-2 items-center"
+                >
+                  {/* Mobile Node Dot */}
+                  <div
+                    className={`md:hidden absolute left-[9px] top-7 w-3.5 h-3.5 rounded-full border-2 border-white z-20 ${
+                      m.isCurrent ? 'bg-[#e7472b] scale-125' : 'bg-[#2f355c]'
+                    }`}
+                  />
 
-                {/* Tabs */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-                  {exp.impactAreas.map((area, aIdx) => (
-                    <button
-                      key={aIdx}
-                      onClick={() => setActiveTab(aIdx)}
-                      className={`text-left p-3.5 rounded-xl border text-xs font-mono transition-all flex flex-col justify-between gap-2 ${
-                        activeTab === aIdx
-                          ? 'bg-indigo-600/20 border-indigo-500 text-white shadow-md'
-                          : 'bg-slate-950/70 border-slate-800/80 text-slate-400 hover:text-slate-200 hover:border-slate-700'
+                  {/* Desktop Dead-Center Node Dot (EXACTLY on the vertical spine!) */}
+                  <div className="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 items-center justify-center">
+                    <span
+                      className={`w-5 h-5 rounded-full border-[3px] border-white shadow-sm flex items-center justify-center ${
+                        m.isCurrent ? 'bg-[#e7472b] scale-125' : 'bg-[#2f355c]'
                       }`}
                     >
-                      <span className="font-bold flex items-center justify-between">
-                        <span>Domain 0{aIdx + 1}</span>
-                        {activeTab === aIdx && <Zap size={13} className="text-indigo-400" />}
-                      </span>
-                      <span className="line-clamp-2 leading-tight font-sans text-xs">
-                        {area.title}
-                      </span>
-                    </button>
-                  ))}
-                </div>
+                      {m.isCurrent && (
+                        <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                      )}
+                    </span>
+                  </div>
 
-                {/* Active Tab Accomplishments Card */}
-                <div className="p-6 rounded-2xl bg-slate-950/80 border border-slate-800/90 space-y-3.5 transition-all">
-                  <h4 className="text-sm font-bold text-indigo-300 font-mono flex items-center gap-2">
-                    <ChevronRight size={16} className="text-indigo-400" />
-                    {exp.impactAreas[activeTab].title}
-                  </h4>
+                  {/* Horizontal Blueprint Leader Tick Connecting Dot → Card */}
+                  <div
+                    aria-hidden="true"
+                    className={`hidden md:block absolute top-1/2 -translate-y-1/2 h-[1.5px] w-10 lg:w-12 z-10 ${
+                      m.isCurrent ? 'bg-[#e7472b]/65' : 'bg-[#2f355c]/30'
+                    } ${isLeft ? 'right-1/2' : 'left-1/2'}`}
+                  />
 
-                  <div className="space-y-3 pl-2">
-                    {exp.impactAreas[activeTab].points.map((point, pIdx) => (
-                      <div key={pIdx} className="flex items-start gap-3">
-                        <CheckCircle2 size={17} className="text-emerald-400 shrink-0 mt-0.5" />
-                        <span className="text-sm sm:text-base font-normal text-slate-200 leading-relaxed">
-                          {point}
+                  {/* Opposite-Side Large Bold Year Label (Tim Gesemann Signature — Zero Overlap!) */}
+                  <div
+                    className={`hidden md:flex items-center row-start-1 ${
+                      isLeft
+                        ? 'col-start-2 justify-start pl-12 lg:pl-14'
+                        : 'col-start-1 justify-end pr-12 lg:pr-14'
+                    }`}
+                  >
+                    <div
+                      className={`flex flex-col ${
+                        isLeft ? 'items-start text-left' : 'items-end text-right'
+                      }`}
+                    >
+                      <span
+                        className={`font-mono text-4xl lg:text-5xl font-bold tracking-[0.06em] leading-none bg-white/85 px-1.5 ${
+                          m.isCurrent ? 'text-[#e7472b]' : 'text-[#2f355c]'
+                        }`}
+                      >
+                        {m.year}
+                      </span>
+                      <span className="mt-1.5 text-[10px] font-mono uppercase tracking-[0.2em] text-[#4a5070] bg-white/85 px-1.5">
+                        {m.range}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Content Card */}
+                  <div
+                    className={`pl-12 md:pl-0 row-start-1 ${
+                      isLeft
+                        ? 'md:col-start-1 md:pr-10 lg:pr-12 md:text-right'
+                        : 'md:col-start-2 md:pl-10 lg:pl-12 md:text-left'
+                    }`}
+                  >
+                    <div
+                      className={`bg-white border ${
+                        m.isCurrent
+                          ? 'border-[#e7472b]/50 shadow-[0_18px_45px_-25px_rgba(231,71,43,0.3)]'
+                          : 'border-[#2f355c]/16 shadow-[0_14px_34px_-26px_rgba(47,53,92,0.28)]'
+                      } rounded-[2px] p-6 sm:p-7 transition-all hover:border-[#2f355c]/40`}
+                    >
+                      <div
+                        className={`flex items-center gap-3 mb-3 flex-wrap ${
+                          isLeft ? 'md:flex-row-reverse' : ''
+                        }`}
+                      >
+                        <div
+                          className={`w-9 h-9 rounded-[2px] flex items-center justify-center shrink-0 ${
+                            m.isCurrent
+                              ? 'bg-[#e7472b] text-white'
+                              : 'bg-[#f7f5f1] text-[#2f355c] border border-[#2f355c]/15'
+                          }`}
+                        >
+                          <Icon size={17} />
+                        </div>
+                        <span
+                          className={`text-[10px] font-mono uppercase tracking-[0.18em] px-2.5 py-1 rounded-[2px] ${
+                            m.isCurrent
+                              ? 'bg-[#e7472b]/10 text-[#e7472b] font-bold'
+                              : 'bg-[#f7f5f1] text-[#2f355c]'
+                          }`}
+                        >
+                          {m.badge}
                         </span>
                       </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
 
-              {/* Technologies Applied */}
-              <div className="flex items-center gap-2 flex-wrap pt-2 border-t border-slate-800/70">
-                <span className="text-[11px] font-mono uppercase tracking-widest text-slate-400 mr-2">
-                  Applied Technologies:
-                </span>
-                {exp.skills.map((skill) => (
-                  <span 
-                    key={skill}
-                    className="px-3 py-1 rounded-lg bg-slate-950/90 border border-slate-800 text-slate-300 text-xs font-mono uppercase tracking-wider hover:border-indigo-500/40 hover:text-white transition-all cursor-default"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
+                      <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#e7472b] mb-1">
+                        <span className="md:hidden">{m.range} · </span>
+                        {m.location}
+                      </p>
+
+                      <h3 className="text-lg sm:text-xl font-bold text-[#2f355c] tracking-[0.03em] mb-1">
+                        {m.title}
+                      </h3>
+                      <p className="text-xs font-mono font-semibold text-[#4a5070] mb-3">
+                        {m.org}
+                      </p>
+                      <p className="text-[13.5px] text-[#4a5070] font-light leading-[1.7]">
+                        {m.summary}
+                      </p>
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Interactive Aptean TLX Deep-Dive Panel */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.5 }}
+          className="mt-16 bg-white border border-[#2f355c]/18 rounded-[2px] p-6 sm:p-10 shadow-[0_24px_60px_-36px_rgba(47,53,92,0.28)]"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-6 border-b border-[#2f355c]/12">
+            <div>
+              <p className="text-[10px] font-mono uppercase tracking-[0.24em] text-[#e7472b] font-bold flex items-center gap-2 mb-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#e7472b] animate-pulse" />
+                Current Role Deep Dive
+              </p>
+              <h3 className="text-xl sm:text-2xl font-bold text-[#2f355c] tracking-[0.04em]">
+                {exp.role} — {exp.company}
+              </h3>
             </div>
-          </TiltCard>
-        ))}
+            <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#4a5070] px-3 py-1.5 bg-[#f7f5f1] border border-[#2f355c]/12 rounded-[2px] self-start sm:self-auto">
+              {exp.department}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+            {exp.impactAreas.map((area, idx) => {
+              const active = activeTab === idx;
+              return (
+                <button
+                  key={area.title}
+                  onClick={() => setActiveTab(idx)}
+                  className={`text-left p-4 rounded-[2px] border transition-all cursor-pointer ${
+                    active
+                      ? 'bg-[#2f355c] border-[#2f355c] text-white'
+                      : 'bg-[#f7f5f1] border-[#2f355c]/12 text-[#2f355c] hover:border-[#e7472b]'
+                  }`}
+                >
+                  <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.2em] mb-1.5 opacity-80">
+                    <span>Domain 0{idx + 1}</span>
+                    {active && <Zap size={12} className="text-[#f6bd8f]" />}
+                  </div>
+                  <p className="text-xs font-medium leading-snug line-clamp-2">{area.title}</p>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="p-5 sm:p-7 bg-[#f7f5f1] border-l-2 border-[#e7472b]">
+            <h4 className="text-sm font-mono font-bold text-[#2f355c] flex items-center gap-2 mb-4">
+              <ChevronRight size={15} className="text-[#e7472b]" />
+              {exp.impactAreas[activeTab].title}
+            </h4>
+            <div className="space-y-3">
+              {exp.impactAreas[activeTab].points.map((pt, i) => (
+                <div key={i} className="flex items-start gap-3 text-sm text-[#2f355c]/90 font-light leading-relaxed">
+                  <CheckCircle2 size={16} className="text-[#e7472b] shrink-0 mt-0.5" />
+                  <span>{pt}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-6 mt-6 border-t border-[#2f355c]/10">
+            <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#e7472b] font-bold">
+              Stack:
+            </span>
+            {exp.skills.map((skill) => (
+              <span
+                key={skill}
+                className="text-[12px] font-light tracking-[0.06em] text-[#4a5070]"
+              >
+                {skill}
+              </span>
+            ))}
+          </div>
+        </motion.div>
       </div>
-    </motion.section>
+    </section>
   );
 };

@@ -1,25 +1,35 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Courier_Prime } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
+import { SideRail } from "@/components/SideRail";
 import { ClientChatBot } from "@/components/ClientChatBot";
 
-const jakarta = Plus_Jakarta_Sans({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--font-inter",
   display: "swap",
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
   fallback: ["system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-jetbrains-mono",
   display: "swap",
   fallback: ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "monospace"],
 });
 
+const courierPrime = Courier_Prime({
+  subsets: ["latin"],
+  variable: "--font-typewriter",
+  weight: ["400", "700"],
+  display: "swap",
+  fallback: ["Courier New", "monospace"],
+});
+
 export const metadata: Metadata = {
-  title: "Tharun S | Data Engineering Intern @ Aptean & GenAI Specialist",
+  title: "Tharun S — Data Engineering Intern @ Aptean & GenAI Specialist",
   description:
     "Portfolio of Tharun S - Data Engineering Intern at Aptean (TLX) & B.Tech AI & Data Science (CGPA 8.95). Specialized in enterprise T-SQL synchronization, Model Context Protocol (MCP) AI agents, Microsoft Fabric, and high-performance database architectures.",
   keywords: [
@@ -35,7 +45,7 @@ export const metadata: Metadata = {
     "Microsoft Fabric",
     "Java",
     "NPTEL Top 1%",
-    "Bannari Amman Institute of Technology"
+    "Bannari Amman Institute of Technology",
   ],
   authors: [{ name: "Tharun S" }],
 };
@@ -46,18 +56,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`scroll-smooth ${jakarta.variable} ${jetbrainsMono.variable}`}>
-      <body className="font-sans bg-[#080C14] text-slate-300 antialiased selection:bg-indigo-500/30 selection:text-indigo-200 overflow-x-hidden min-h-screen relative">
-        {/* Ambient subtle glow mesh */}
-        <div className="fixed top-[-10%] left-[-5%] w-[45vw] h-[45vw] bg-indigo-600/10 rounded-full blur-[160px] pointer-events-none z-0"></div>
-        <div className="fixed bottom-[-10%] right-[-5%] w-[45vw] h-[45vw] bg-sky-600/08 rounded-full blur-[160px] pointer-events-none z-0"></div>
-        <div className="fixed top-[40%] right-[25%] w-[35vw] h-[35vw] bg-emerald-600/06 rounded-full blur-[180px] pointer-events-none z-0"></div>
-
-        <div className="relative z-10 flex flex-col min-h-screen">
+    <html
+      lang="en"
+      className={`scroll-smooth ${inter.variable} ${jetbrainsMono.variable} ${courierPrime.variable}`}
+    >
+      <body className="font-sans bg-[#f7f5f1] text-[#2f355c] antialiased overflow-x-hidden min-h-screen relative">
+        <SideRail />
+        <div className="relative flex flex-col min-h-screen">
           <Navbar />
-          <div className="flex-grow">
-            {children}
-          </div>
+          <div className="flex-grow">{children}</div>
         </div>
         <ClientChatBot />
       </body>

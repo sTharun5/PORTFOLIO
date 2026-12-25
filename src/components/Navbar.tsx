@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Linkedin, Github, Mail, FileText } from 'lucide-react';
+import { Menu, X, FileText, Github, Linkedin, Mail } from 'lucide-react';
 import { NAV_ITEMS, PERSONAL_INFO } from '@/lib/data';
 import { cn } from '@/lib/utils';
 import { ResumeModal } from './ResumeModal';
@@ -13,8 +13,9 @@ export const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 24);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -22,7 +23,7 @@ export const Navbar = () => {
     setMobileMenuOpen(false);
     const el = document.getElementById(id);
     if (el) {
-      const yOffset = -80;
+      const yOffset = -72;
       const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
       window.scrollTo({ top: y, behavior: 'smooth' });
     }
@@ -30,99 +31,63 @@ export const Navbar = () => {
 
   return (
     <>
-      <header 
+      <header
+        id="nav"
         className={cn(
-          "sticky top-0 w-full z-50 transition-all duration-300 border-b",
-          scrolled 
-            ? "bg-[#080C14]/85 backdrop-blur-xl border-slate-800/80 h-16 shadow-[0_10px_30px_rgba(0,0,0,0.6)]" 
-            : "bg-transparent border-transparent h-20"
+          'sticky top-0 w-full z-50 transition-all duration-300',
+          scrolled
+            ? 'bg-[#f7f5f1]/92 backdrop-blur-md border-b border-[#2f355c]/10 h-[68px]'
+            : 'bg-[#f7f5f1] border-b border-transparent h-[84px]'
         )}
       >
-        <div className="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
-          
-          {/* Brand Logo & Status */}
-          <div 
-            className="flex items-center gap-3 group cursor-pointer" 
+        <div className="max-w-[1380px] mx-auto px-6 md:px-12 lg:pl-28 lg:pr-16 h-full flex items-center justify-between">
+          {/* Signature Lowercase Typewriter Monogram */}
+          <button
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="flex items-baseline gap-1 group cursor-pointer"
+            aria-label="Tharun S — Home"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600/30 to-sky-500/20 border border-indigo-500/40 flex items-center justify-center text-indigo-400 font-mono font-bold text-base shadow-[0_0_20px_rgba(99,102,241,0.25)] group-hover:scale-105 group-hover:border-indigo-400 transition-all">
-              TS
-            </div>
-            <div className="flex flex-col">
-              <span className="text-base font-black tracking-tight text-white flex items-center gap-1.5">
-                {PERSONAL_INFO.name}
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              </span>
-              <span className="text-[10px] font-mono text-slate-400 tracking-wider uppercase leading-none">
-                Data Engineer @ Aptean
-              </span>
-            </div>
-          </div>
+            <span className="font-typewriter text-[2.2rem] sm:text-[2.5rem] leading-none text-[#2f355c] group-hover:text-[#e7472b] transition-colors tracking-tighter">
+              ts
+            </span>
+            <span className="w-2 h-2 rounded-full bg-[#e7472b] mb-1.5 group-hover:scale-125 transition-transform" />
+          </button>
 
-          {/* Desktop Nav Links */}
-          <nav className="hidden lg:flex items-center justify-center gap-7">
+          {/* Desktop Navigation Links */}
+          <nav className="hidden md:flex items-center gap-8 lg:gap-10">
             {NAV_ITEMS.map((item) => (
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className="text-xs font-mono tracking-widest uppercase text-slate-400 hover:text-white transition-all hover:scale-105 relative group py-1"
+                className="link-underline text-[13px] font-medium tracking-[0.16em] text-[#2f355c] hover:text-[#e7472b] transition-colors cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-[#e7472b] rounded-[2px]"
               >
                 {item.label}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-indigo-500 group-hover:w-full transition-all duration-300"></span>
               </button>
             ))}
-          </nav>
 
-          {/* Action CTAs */}
-          <div className="hidden sm:flex items-center gap-3">
             <button
               onClick={() => setResumeOpen(true)}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900/90 border border-slate-700/80 hover:border-indigo-500/50 hover:bg-slate-800 text-slate-200 text-xs font-mono transition-all hover:-translate-y-0.5"
+              className="flex items-center gap-2 px-4 py-2 border border-[#2f355c]/30 text-[#2f355c] hover:border-[#e7472b] hover:text-[#e7472b] rounded-[2px] text-[11px] font-mono uppercase tracking-[0.18em] transition-all cursor-pointer"
             >
-              <FileText size={14} className="text-indigo-400" />
+              <FileText size={13} />
               <span>Resume</span>
             </button>
+          </nav>
 
-            <a 
-              href={PERSONAL_INFO.github} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="p-2 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-400 hover:text-white hover:border-slate-700 transition-all"
-              aria-label="GitHub Profile"
-            >
-              <Github size={17} />
-            </a>
-            
-            <a 
-              href={PERSONAL_INFO.linkedin} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="p-2 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-400 hover:text-indigo-400 hover:border-indigo-500/40 transition-all"
-              aria-label="LinkedIn Profile"
-            >
-              <Linkedin size={17} />
-            </a>
-
-            <button
-              onClick={() => scrollToSection('contact')}
-              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-500 hover:to-indigo-600 text-white text-xs font-bold shadow-lg shadow-indigo-600/20 transition-all hover:-translate-y-0.5"
-            >
-              <Mail size={14} /> Contact
-            </button>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <div className="flex items-center gap-2 lg:hidden">
+          {/* Mobile Action Controls */}
+          <div className="flex items-center gap-2.5 md:hidden">
             <button
               onClick={() => setResumeOpen(true)}
-              className="p-2 rounded-xl bg-slate-900 border border-slate-800 text-indigo-400 text-xs font-mono flex items-center gap-1"
+              className="px-3 py-1.5 border border-[#2f355c]/25 text-[#2f355c] text-[11px] font-mono uppercase tracking-widest rounded-[2px] flex items-center gap-1.5"
+              aria-label="Open Resume"
             >
-              <FileText size={15} />
+              <FileText size={13} />
+              CV
             </button>
-            <button 
-              className="p-2 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-300 hover:text-white" 
+            <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Toggle Navigation Menu"
+              className="p-2 border border-[#2f355c]/20 text-[#2f355c] rounded-[2px]"
+              aria-label="Toggle Menu"
             >
               {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
@@ -132,49 +97,48 @@ export const Navbar = () => {
         {/* Mobile Drawer */}
         <AnimatePresence>
           {mobileMenuOpen && (
-            <motion.div 
-              initial={{ opacity: 0, y: -10 }}
+            <motion.div
+              initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              className="lg:hidden border-t border-slate-800 bg-[#080C14]/95 backdrop-blur-2xl absolute w-full left-0 shadow-2xl"
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2 }}
+              className="md:hidden absolute top-full left-0 w-full bg-[#ffffff] border-y border-[#2f355c]/15 shadow-lg"
             >
-              <div className="flex flex-col p-6 gap-3">
+              <div className="flex flex-col px-6 py-5 gap-1">
                 {NAV_ITEMS.map((item) => (
-                  <button 
-                    key={item.id} 
-                    onClick={() => scrollToSection(item.id)} 
-                    className="text-left w-full px-4 py-2.5 rounded-xl text-sm font-bold text-slate-300 hover:text-white hover:bg-slate-900/80 transition-colors font-mono"
+                  <button
+                    key={item.id}
+                    onClick={() => scrollToSection(item.id)}
+                    className="text-left py-3 text-sm font-medium tracking-[0.16em] uppercase text-[#2f355c] hover:text-[#e7472b] border-b border-[#2f355c]/8 last:border-b-0 transition-colors"
                   >
                     {item.label}
                   </button>
                 ))}
-
-                <button
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    setResumeOpen(true);
-                  }}
-                  className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-slate-900 border border-indigo-500/30 text-indigo-300 font-mono text-sm"
-                >
-                  <FileText size={16} /> View & Print Official Resume
-                </button>
-
-                <div className="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-3">
-                  <a 
-                    href={PERSONAL_INFO.github} 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className="flex-1 py-2.5 flex items-center justify-center gap-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 font-mono text-xs"
+                <div className="flex items-center gap-4 pt-4 mt-2 border-t border-[#2f355c]/10">
+                  <a
+                    href={PERSONAL_INFO.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#2f355c] hover:text-[#e7472b] p-1"
+                    aria-label="GitHub"
                   >
-                    <Github size={15} /> GitHub
+                    <Github size={20} />
                   </a>
-                  <a 
-                    href={PERSONAL_INFO.linkedin} 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className="flex-1 py-2.5 flex items-center justify-center gap-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 font-mono text-xs"
+                  <a
+                    href={PERSONAL_INFO.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#2f355c] hover:text-[#e7472b] p-1"
+                    aria-label="LinkedIn"
                   >
-                    <Linkedin size={15} /> LinkedIn
+                    <Linkedin size={20} />
+                  </a>
+                  <a
+                    href={`mailto:${PERSONAL_INFO.email}`}
+                    className="text-[#2f355c] hover:text-[#e7472b] p-1"
+                    aria-label="Email"
+                  >
+                    <Mail size={20} />
                   </a>
                 </div>
               </div>
@@ -183,7 +147,6 @@ export const Navbar = () => {
         </AnimatePresence>
       </header>
 
-      {/* Interactive Resume Modal */}
       <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
     </>
   );

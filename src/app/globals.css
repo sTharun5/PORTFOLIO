@@ -1,97 +1,180 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-typewriter: var(--font-typewriter), "Courier Prime", "Courier New", monospace;
+  --color-cream: #f7f5f1;
+  --color-paper: #ffffff;
+  --color-navy: #2f355c;
+  --color-navy-dark: #1f2442;
+  --color-navy-muted: #4a5070;
+  --color-coral: #e7472b;
+  --color-coral-dark: #c73d1d;
+  --color-peach: #f6bd8f;
 }
 
 :root {
-  --background: #080C14;
-  --foreground: #F1F5F9;
-  --card-bg: rgba(13, 19, 33, 0.75);
-  --card-border: rgba(255, 255, 255, 0.08);
+  --bg-cream: #f7f5f1;
+  --bg-white: #ffffff;
+  --ink-navy: #2f355c;
+  --ink-navy-dark: #1f2442;
+  --ink-muted: #4a5070;
+  --accent-coral: #e7472b;
+  --accent-peach: #f6bd8f;
+  --border-ink: rgba(47, 53, 92, 0.14);
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
+  scroll-behavior: smooth;
 }
 
 body {
-  background-color: #080C14;
-  color: #94A3B8;
+  background-color: var(--bg-cream);
+  color: var(--ink-navy);
   font-family: var(--font-sans);
-  background-image: 
-    radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.08) 0px, transparent 50%),
-    radial-gradient(at 100% 0%, rgba(56, 189, 248, 0.06) 0px, transparent 50%),
-    radial-gradient(at 50% 100%, rgba(16, 185, 129, 0.05) 0px, transparent 50%);
-  background-attachment: fixed;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-typewriter {
+  font-family: var(--font-typewriter);
 }
 
 .font-mono {
   font-family: var(--font-mono);
 }
 
-/* Elite Glassmorphism Surface */
-.glass-panel {
-  background: rgba(15, 23, 42, 0.65);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+/* Signature Graph-Paper Engineering Grid */
+.bg-graph-paper {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to right, rgba(47, 53, 92, 0.085) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(47, 53, 92, 0.085) 1px, transparent 1px);
+  background-size: 50px 50px;
 }
 
-.glass-panel-glow {
+.bg-dot-paper {
+  background-color: #f7f5f1;
+  background-image: radial-gradient(rgba(47, 53, 92, 0.11) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Signature Left-to-Right Coral Wipe Button */
+.btn-editorial-primary {
   position: relative;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  background-color: #2f355c;
+  color: #ffffff;
+  border-radius: 2px;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.glass-panel-glow:hover {
-  border-color: rgba(99, 102, 241, 0.35);
-  box-shadow: 0 20px 40px -15px rgba(99, 102, 241, 0.15);
-  transform: translateY(-2px);
+.btn-editorial-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 0%;
+  background-color: #e7472b;
+  transition: width 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 0;
 }
 
-/* Subtle code highlight */
-.code-chip {
-  background: rgba(15, 23, 42, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  font-family: var(--font-mono);
+.btn-editorial-primary:hover::after {
+  width: 100%;
 }
 
-/* Subtle background grid pattern */
-.bg-grid-pattern {
-  background-size: 40px 40px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+.btn-editorial-primary:hover {
+  transform: translateY(-1px);
 }
 
-/* Sleek dark scrollbar */
+.btn-editorial-primary > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Animated Underline Reveal for Nav & Links */
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 1.5px;
+  background-color: #e7472b;
+  transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.link-underline:hover::after {
+  width: 100%;
+}
+
+/* Editorial Sharp Card */
+.editorial-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(47, 53, 92, 0.09);
+  border-radius: 2px;
+  transition: border-color 0.28s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease;
+}
+
+.editorial-card:hover {
+  border-color: rgba(47, 53, 92, 0.28);
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px -24px rgba(47, 53, 92, 0.28);
+}
+
+/* Vertical Back-to-Top Arrow Bounce */
+@keyframes float-up {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+.animate-float-up {
+  animation: float-up 1.4s ease-in-out infinite;
+}
+
+/* Selection styling */
+::selection {
+  background-color: #e7472b;
+  color: #ffffff;
+}
+
+/* Clean Minimal Scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #080C14;
+  background: #f7f5f1;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1E293B;
-  border-radius: 9999px;
-  border: 1px solid #080C14;
+  background: rgba(47, 53, 92, 0.28);
+  border-radius: 1px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #2f355c;
 }
 
-@keyframes pulse-slow {
-  0%, 100% { opacity: 0.2; transform: scale(1); }
-  50% { opacity: 0.35; transform: scale(1.05); }
+/* Custom Scrollbar for Modals / Chatbot */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
 }
 
-.animate-pulse-slow {
-  animation: pulse-slow 8s ease-in-out infinite;
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f7f5f1;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(47, 53, 92, 0.25);
 }
 
 /* Print Styles for Resume */
