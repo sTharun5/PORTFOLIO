@@ -1,13 +1,17 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Award, Eye, X, Code2, ExternalLink } from 'lucide-react';
 import { CERTIFICATIONS, PERSONAL_INFO, PROFESSIONAL_TRAITS } from '@/lib/data';
+import { useModalA11y } from '@/lib/useModalA11y';
 
 export const CredentialsSection = () => {
   const [activeCertModal, setActiveCertModal] = useState<string | null>(null);
+  const certDialogRef = useRef<HTMLDivElement>(null);
+
+  useModalA11y(Boolean(activeCertModal), () => setActiveCertModal(null), certDialogRef);
 
   return (
     <>
@@ -150,6 +154,8 @@ export const CredentialsSection = () => {
               className="absolute inset-0 bg-[#2f355c]/70 backdrop-blur-sm"
             />
             <motion.div
+              ref={certDialogRef}
+              tabIndex={-1}
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}

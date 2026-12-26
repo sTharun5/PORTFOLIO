@@ -5,10 +5,10 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { ArrowRight, FileText, MapPin } from 'lucide-react';
 import { PERSONAL_INFO, KEY_METRICS } from '@/lib/data';
-import { ResumeModal } from './ResumeModal';
+import { useResume } from './AppProviders';
 
 export const HeroSection = () => {
-  const [resumeOpen, setResumeOpen] = useState(false);
+  const { openResume } = useResume();
   const [istTime, setIstTime] = useState('');
 
   useEffect(() => {
@@ -104,7 +104,7 @@ export const HeroSection = () => {
                 </button>
 
                 <button
-                  onClick={() => setResumeOpen(true)}
+                  onClick={openResume}
                   className="w-full sm:w-auto px-7 py-4 border border-[#2f355c]/30 bg-white/70 hover:bg-white hover:border-[#2f355c] text-[#2f355c] rounded-[2px] text-[12px] font-semibold uppercase tracking-[0.2em] transition-all cursor-pointer inline-flex items-center justify-center gap-2"
                 >
                   <FileText size={14} className="text-[#e7472b]" />
@@ -194,8 +194,6 @@ export const HeroSection = () => {
           </div>
         </div>
       </section>
-
-      <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
     </>
   );
 };

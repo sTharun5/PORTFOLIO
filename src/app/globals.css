@@ -145,6 +145,30 @@ body {
   color: #ffffff;
 }
 
+/* Crisp Editorial Keyboard Focus Ring */
+:focus-visible {
+  outline: 2px solid #e7472b;
+  outline-offset: 2px;
+}
+
+/* Respect User Reduced-Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-float-up,
+  .animate-pulse {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
 /* Clean Minimal Scrollbar */
 ::-webkit-scrollbar {
   width: 7px;

@@ -4,6 +4,8 @@ import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { SideRail } from "@/components/SideRail";
 import { ClientChatBot } from "@/components/ClientChatBot";
+import { AppProviders } from "@/components/AppProviders";
+import { getSiteUrl } from "@/lib/site";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -28,10 +30,15 @@ const courierPrime = Courier_Prime({
   fallback: ["Courier New", "monospace"],
 });
 
+const siteUrl = getSiteUrl();
+const siteTitle = "Tharun S — Data Engineering Intern @ Aptean & GenAI Specialist";
+const siteDescription =
+  "Portfolio of Tharun S - Data Engineering Intern at Aptean (TLX) & B.Tech AI & Data Science (CGPA 8.95). Specialized in enterprise T-SQL synchronization, Model Context Protocol (MCP) AI agents, Microsoft Fabric, and high-performance database architectures.";
+
 export const metadata: Metadata = {
-  title: "Tharun S — Data Engineering Intern @ Aptean & GenAI Specialist",
-  description:
-    "Portfolio of Tharun S - Data Engineering Intern at Aptean (TLX) & B.Tech AI & Data Science (CGPA 8.95). Specialized in enterprise T-SQL synchronization, Model Context Protocol (MCP) AI agents, Microsoft Fabric, and high-performance database architectures.",
+  metadataBase: new URL(siteUrl),
+  title: siteTitle,
+  description: siteDescription,
   keywords: [
     "Tharun S",
     "Data Engineer",
@@ -48,6 +55,26 @@ export const metadata: Metadata = {
     "Bannari Amman Institute of Technology",
   ],
   authors: [{ name: "Tharun S" }],
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: "/",
+    siteName: "Tharun S — Portfolio",
+    title: siteTitle,
+    description: siteDescription,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({
@@ -61,12 +88,20 @@ export default function RootLayout({
       className={`scroll-smooth ${inter.variable} ${jetbrainsMono.variable} ${courierPrime.variable}`}
     >
       <body className="font-sans bg-[#f7f5f1] text-[#2f355c] antialiased overflow-x-hidden min-h-screen relative">
-        <SideRail />
-        <div className="relative flex flex-col min-h-screen">
-          <Navbar />
-          <div className="flex-grow">{children}</div>
-        </div>
-        <ClientChatBot />
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[10020] focus:px-4 focus:py-2.5 focus:bg-[#2f355c] focus:text-white focus:border focus:border-[#e7472b] focus:rounded-[2px] focus:text-xs focus:font-mono focus:uppercase focus:tracking-[0.18em] focus:shadow-lg"
+        >
+          Skip to main content
+        </a>
+        <AppProviders>
+          <SideRail />
+          <div className="relative flex flex-col min-h-screen">
+            <Navbar />
+            <div className="flex-grow">{children}</div>
+          </div>
+          <ClientChatBot />
+        </AppProviders>
       </body>
     </html>
   );

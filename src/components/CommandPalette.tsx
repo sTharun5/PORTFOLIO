@@ -19,6 +19,7 @@ import {
   X,
 } from 'lucide-react';
 import { PERSONAL_INFO, NAV_ITEMS, FEATURED_PROJECTS } from '@/lib/data';
+import { useModalA11y } from '@/lib/useModalA11y';
 
 interface CommandAction {
   id: string;
@@ -39,6 +40,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ onOpenResume }) 
   const [activeIndex, setActiveIndex] = useState(0);
   const [toast, setToast] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  useModalA11y(open, () => setOpen(false), dialogRef, { autoFocusContainer: false });
 
   const scrollTo = (id: string) => {
     setOpen(false);
@@ -184,8 +188,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ onOpenResume }) 
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setOpen((prev) => !prev);
-      } else if (e.key === 'Escape' && open) {
-        setOpen(false);
       }
     };
     const onCustomOpen = () => setOpen(true);
@@ -196,7 +198,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ onOpenResume }) 
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('open-command-palette', onCustomOpen);
     };
-  }, [open]);
+  }, []);
 
   useEffect(() => {
     if (open) {
@@ -242,6 +244,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ onOpenResume }) 
           />
 
           <motion.div
+            ref={dialogRef}
+            tabIndex={-1}
             initial={{ opacity: 0, y: -14, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}

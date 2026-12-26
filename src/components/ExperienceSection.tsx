@@ -287,12 +287,20 @@ export const ExperienceSection = () => {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+          <div
+            role="tablist"
+            aria-label="Aptean TLX impact domains"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6"
+          >
             {exp.impactAreas.map((area, idx) => {
               const active = activeTab === idx;
               return (
                 <button
                   key={area.title}
+                  role="tab"
+                  aria-selected={active}
+                  aria-controls={`impact-panel-${idx}`}
+                  id={`impact-tab-${idx}`}
                   onClick={() => setActiveTab(idx)}
                   className={`text-left p-4 rounded-[2px] border transition-all cursor-pointer ${
                     active
@@ -310,7 +318,12 @@ export const ExperienceSection = () => {
             })}
           </div>
 
-          <div className="p-5 sm:p-7 bg-[#f7f5f1] border-l-2 border-[#e7472b]">
+          <div
+            role="tabpanel"
+            id={`impact-panel-${activeTab}`}
+            aria-labelledby={`impact-tab-${activeTab}`}
+            className="p-5 sm:p-7 bg-[#f7f5f1] border-l-2 border-[#e7472b]"
+          >
             <h4 className="text-sm font-mono font-bold text-[#2f355c] flex items-center gap-2 mb-4">
               <ChevronRight size={15} className="text-[#e7472b]" />
               {exp.impactAreas[activeTab].title}
