@@ -138,6 +138,8 @@ export const ExpertiseSection = () => {
 
           <button
             onClick={() => setShowMatrix(!showMatrix)}
+            aria-expanded={showMatrix}
+            aria-controls="skills-matrix-panel"
             className="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 border border-[#2f355c]/25 hover:border-[#e7472b] text-[#2f355c] hover:text-[#e7472b] rounded-[2px] text-[11px] font-mono uppercase tracking-[0.18em] transition-colors cursor-pointer"
           >
             <span>{showMatrix ? 'Hide Skill Matrix' : 'Explore Full Matrix'}</span>
@@ -180,6 +182,7 @@ export const ExpertiseSection = () => {
         <AnimatePresence>
           {showMatrix && (
             <motion.div
+              id="skills-matrix-panel"
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}

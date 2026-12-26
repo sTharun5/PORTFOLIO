@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Github,
@@ -11,6 +11,7 @@ import {
   ArrowUpRight,
 } from 'lucide-react';
 import { FEATURED_PROJECTS, ARCHIVED_PROJECTS } from '@/lib/data';
+import { useModalA11y } from '@/lib/useModalA11y';
 
 type ProjectItem = {
   title: string;
@@ -41,15 +42,9 @@ const FILTERS = ['All', 'Featured', 'GenAI & Data', 'Cloud & CV', 'Full-Stack & 
 export const ProjectsSection = () => {
   const [activeFilter, setActiveFilter] = useState('All');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const modalRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    if (!selectedProject) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSelectedProject(null);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [selectedProject]);
+  useModalA11y(Boolean(selectedProject), () => setSelectedProject(null), modalRef);
 
   const visibleProjects = useMemo(() => {
     if (activeFilter === 'All') return ALL_PROJECTS.slice(0, 6);
@@ -92,12 +87,13 @@ export const ProjectsSection = () => {
             </div>
 
             {/* Clean Editorial Filter Tabs */}
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <div role="group" aria-label="Filter projects" className="flex flex-wrap items-center gap-x-6 gap-y-2">
               {FILTERS.map((filter) => {
                 const isActive = activeFilter === filter;
                 return (
                   <button
                     key={filter}
+                    aria-pressed={isActive}
                     onClick={() => setActiveFilter(filter)}
                     className={`relative pb-1.5 text-[11px] font-mono uppercase tracking-[0.16em] transition-colors cursor-pointer ${
                       isActive
@@ -125,11 +121,20 @@ export const ProjectsSection = () => {
                 <motion.article
                   key={project.title}
                   layout
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`View details for ${project.title}`}
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{ duration: 0.3, delay: idx * 0.04 }}
                   onClick={() => setSelectedProject(project)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setSelectedProject(project);
+                    }
+                  }}
                   className="editorial-card group flex flex-col justify-between min-h-[340px] p-7 cursor-pointer relative"
                 >
                   <div>
@@ -229,6 +234,8 @@ export const ProjectsSection = () => {
               className="absolute inset-0 bg-[#2f355c]/65 backdrop-blur-sm"
             />
             <motion.div
+              ref={modalRef}
+              tabIndex={-1}
               initial={{ opacity: 0, y: 20, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.97 }}
