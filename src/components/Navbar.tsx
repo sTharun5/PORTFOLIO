@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { Menu, X, FileText, Github, Linkedin, Mail, Search } from 'lucide-react';
 import { NAV_ITEMS, PERSONAL_INFO } from '@/lib/data';
@@ -8,6 +9,9 @@ import { cn } from '@/lib/utils';
 import { useResume } from './AppProviders';
 
 export const Navbar = () => {
+  const pathname = usePathname();
+  const router = useRouter();
+  const isHome = pathname === '/';
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('');
@@ -22,36 +26,61 @@ export const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Deterministic single active-section spy based on scroll position
   useEffect(() => {
-    const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
-      (el): el is HTMLElement => Boolean(el)
-    );
-    if (sections.length === 0) return;
+    if (!isHome) {
+      setActiveSection('');
+      return;
+    }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActiveSection(visible[0].target.id);
+    const updateActive = () => {
+      const marker = window.scrollY + 180;
+      let current = '';
+      for (const item of NAV_ITEMS) {
+        const el = document.getElementById(item.id);
+        if (el && el.offsetTop <= marker) {
+          current = item.id;
         }
-      },
-      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] }
-    );
+      }
+      setActiveSection(current);
+    };
 
-    sections.forEach((sec) => observer.observe(sec));
-    return () => observer.disconnect();
-  }, []);
+    window.addEventListener('scroll', updateActive, { passive: true });
+    updateActive();
+    return () => window.removeEventListener('scroll', updateActive);
+  }, [isHome]);
+
+  // Close mobile drawer on Escape
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileMenuOpen]);
 
   const scrollToSection = (id: string) => {
     setMobileMenuOpen(false);
+    if (!isHome) {
+      router.push(`/#${id}`);
+      return;
+    }
     const el = document.getElementById(id);
     if (el) {
       const yOffset = -72;
       const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
       window.scrollTo({ top: y, behavior: 'smooth' });
     }
+  };
+
+  const handleHomeClick = () => {
+    setMobileMenuOpen(false);
+    if (!isHome) {
+      router.push('/');
+      return;
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
@@ -67,7 +96,7 @@ export const Navbar = () => {
       <div className="max-w-[1380px] mx-auto px-6 md:px-12 lg:pl-28 lg:pr-16 h-full flex items-center justify-between">
         {/* Signature Lowercase Typewriter Monogram */}
         <button
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          onClick={handleHomeClick}
           className="flex items-baseline gap-1 group cursor-pointer"
           aria-label="Tharun S — Home"
         >
@@ -87,13 +116,20 @@ export const Navbar = () => {
                 onClick={() => scrollToSection(item.id)}
                 aria-current={isActive ? 'location' : undefined}
                 className={cn(
-                  'link-underline text-[13px] font-medium tracking-[0.16em] transition-colors cursor-pointer rounded-[2px]',
+                  'relative py-1 text-[13px] font-medium tracking-[0.16em] transition-colors cursor-pointer rounded-[2px]',
                   isActive
                     ? 'text-[#e7472b]'
-                    : 'text-[#2f355c] hover:text-[#e7472b]'
+                    : 'text-[#2f355c] hover:text-[#e7472b] link-underline'
                 )}
               >
                 {item.label}
+                {isActive && (
+                  <motion.span
+                    layoutId="navActiveUnderline"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    className="absolute inset-x-0 -bottom-0.5 h-[1.5px] bg-[#e7472b]"
+                  />
+                )}
               </button>
             );
           })}
@@ -205,12 +241,14 @@ export const Navbar = () => {
           </motion.div>
         )}
       </AnimatePresence>
-      {/* Hairline Scroll Progress Reading Bar */}
-      <motion.div
-        aria-hidden="true"
-        style={{ scaleX, transformOrigin: '0% 50%' }}
-        className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#e7472b] pointer-events-none"
-      />
+      {/* Hairline Scroll Progress Reading Bar (home route only) */}
+      {isHome && (
+        <motion.div
+          aria-hidden="true"
+          style={{ scaleX, transformOrigin: '0% 50%' }}
+          className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#e7472b] pointer-events-none"
+        />
+      )}
     </header>
   );
 };

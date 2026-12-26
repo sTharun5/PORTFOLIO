@@ -123,8 +123,8 @@ export const ExpertiseSection = () => {
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.5 }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.45 }}
           className="mb-12 sm:mb-14 flex flex-col sm:flex-row sm:items-end justify-between gap-4"
         >
           <div>
@@ -151,8 +151,8 @@ export const ExpertiseSection = () => {
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.55 }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.5 }}
           className="flex flex-wrap items-center justify-center lg:justify-between gap-x-10 gap-y-8 py-4"
         >
           {CORE_ICONS.map((icon, idx) => (
@@ -163,7 +163,7 @@ export const ExpertiseSection = () => {
               rel="noopener noreferrer"
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: true, amount: 'some' }}
               transition={{ duration: 0.35, delay: idx * 0.04 }}
               whileHover={{ scale: 1.12, y: -3 }}
               className="group flex flex-col items-center gap-2.5 min-w-[72px]"
@@ -195,7 +195,7 @@ export const ExpertiseSection = () => {
                   return (
                     <div
                       key={cat.title}
-                      className="p-6 sm:p-7 bg-[#f7f5f1] border border-[#2f355c]/12 rounded-[2px]"
+                      className="p-6 sm:p-7 bg-[#f7f5f1] border border-[#2f355c]/12 rounded-[2px] flex flex-col"
                     >
                       <div className="flex items-start justify-between gap-4 mb-3">
                         <div className="flex items-center gap-3">

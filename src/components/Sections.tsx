@@ -3,13 +3,20 @@
 import React, { useRef, useState } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Award, Eye, X, Code2, ExternalLink } from 'lucide-react';
+import { Award, Eye, X, Code2, ExternalLink, Loader2 } from 'lucide-react';
 import { CERTIFICATIONS, PERSONAL_INFO, PROFESSIONAL_TRAITS } from '@/lib/data';
 import { useModalA11y } from '@/lib/useModalA11y';
+import { CountUp } from './CountUp';
 
 export const CredentialsSection = () => {
   const [activeCertModal, setActiveCertModal] = useState<string | null>(null);
+  const [certLoaded, setCertLoaded] = useState(false);
   const certDialogRef = useRef<HTMLDivElement>(null);
+
+  const openCert = (url: string) => {
+    setCertLoaded(false);
+    setActiveCertModal(url);
+  };
 
   useModalA11y(Boolean(activeCertModal), () => setActiveCertModal(null), certDialogRef);
 
@@ -20,8 +27,8 @@ export const CredentialsSection = () => {
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.5 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.45 }}
             className="mb-12"
           >
             <p className="text-[11px] font-mono uppercase tracking-[0.26em] text-[#e7472b] mb-2">
@@ -34,13 +41,13 @@ export const CredentialsSection = () => {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Certifications */}
-            {CERTIFICATIONS.map((cert) => (
+            {CERTIFICATIONS.map((cert, idx) => (
               <motion.article
                 key={cert.title}
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45 }}
+                viewport={{ once: true, amount: 'some' }}
+                transition={{ duration: 0.45, delay: idx * 0.05 }}
                 className="lg:col-span-4 editorial-card p-7 flex flex-col justify-between min-h-[300px]"
               >
                 <div>
@@ -49,15 +56,16 @@ export const CredentialsSection = () => {
                       <Award size={19} />
                     </div>
                     <button
-                      onClick={() => setActiveCertModal(cert.credentialUrl)}
-                      className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.14em] text-[#2f355c] hover:text-[#e7472b] transition-colors cursor-pointer"
+                      onClick={() => openCert(cert.credentialUrl)}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 border border-transparent hover:border-[#e7472b]/40 rounded-[2px] text-[11px] font-mono uppercase tracking-[0.14em] text-[#2f355c] hover:text-[#e7472b] transition-colors cursor-pointer"
                     >
                       <Eye size={14} />
                       <span>View</span>
                     </button>
                   </div>
 
-                  <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#e7472b] font-bold mb-2">
+                  {/* Consistent min-height so titles align horizontally across sibling cards */}
+                  <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#e7472b] font-bold mb-2 min-h-[2.4rem] flex items-start leading-snug">
                     {cert.distinction}
                   </p>
                   <h3 className="text-lg font-bold text-[#2f355c] tracking-[0.03em] mb-1">
@@ -85,9 +93,10 @@ export const CredentialsSection = () => {
               rel="noopener noreferrer"
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: 0.08 }}
-              className="lg:col-span-4 bg-[#2f355c] text-white border border-[#2f355c] rounded-[2px] p-7 flex flex-col justify-between min-h-[300px] group hover:bg-[#1f2442] transition-colors"
+              viewport={{ once: true, amount: 'some' }}
+              whileHover={{ y: -3 }}
+              transition={{ duration: 0.45, delay: 0.1 }}
+              className="lg:col-span-4 bg-[#2f355c] text-white border border-[#2f355c] rounded-[2px] p-7 flex flex-col justify-between min-h-[300px] group hover:bg-[#1f2442] hover:shadow-[0_18px_40px_-24px_rgba(47,53,92,0.5)] transition-all"
             >
               <div>
                 <div className="flex items-start justify-between mb-6">
@@ -103,7 +112,7 @@ export const CredentialsSection = () => {
                   Problem Solving
                 </p>
                 <p className="text-5xl font-bold font-mono tracking-tight text-white mb-2">
-                  300+
+                  <CountUp to={300} suffix="+" duration={1.1} />
                 </p>
                 <p className="text-sm font-medium tracking-[0.06em] uppercase text-white/90 mb-3">
                   LeetCode Problems Solved
@@ -159,9 +168,10 @@ export const CredentialsSection = () => {
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
-              className="relative z-10 w-full max-w-4xl bg-white border border-[#2f355c]/25 rounded-[2px] shadow-2xl overflow-hidden"
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="relative z-10 w-full max-w-4xl max-h-[86vh] flex flex-col bg-white border border-[#2f355c]/25 rounded-[2px] shadow-2xl overflow-hidden"
             >
-              <div className="flex items-center justify-between px-6 py-4 bg-[#f7f5f1] border-b border-[#2f355c]/12">
+              <div className="flex items-center justify-between px-6 py-4 bg-[#f7f5f1] border-b border-[#2f355c]/12 shrink-0">
                 <span className="text-xs font-mono uppercase tracking-[0.18em] text-[#2f355c] font-bold">
                   Official Certificate Preview
                 </span>
@@ -173,13 +183,27 @@ export const CredentialsSection = () => {
                   <X size={20} />
                 </button>
               </div>
-              <div className="p-4 sm:p-6 bg-white flex items-center justify-center max-h-[80vh] overflow-auto">
+              <div className="relative p-4 sm:p-6 bg-white flex items-center justify-center flex-1 overflow-auto min-h-[300px]">
+                {!certLoaded && (
+                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#f7f5f1]/60 z-10">
+                    <Loader2 size={24} className="animate-spin text-[#e7472b]" />
+                    <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#4a5070]">
+                      Loading certificate...
+                    </span>
+                  </div>
+                )}
                 <div className="relative w-full aspect-[4/3] max-w-3xl">
                   <Image
                     src={activeCertModal}
                     alt="Verified Certificate"
                     fill
-                    className="object-contain"
+                    priority
+                    loading="eager"
+                    sizes="(max-width: 768px) 95vw, 800px"
+                    onLoad={() => setCertLoaded(true)}
+                    className={`object-contain transition-opacity duration-300 ${
+                      certLoaded ? 'opacity-100' : 'opacity-0'
+                    }`}
                   />
                 </div>
               </div>

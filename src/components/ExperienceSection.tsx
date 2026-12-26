@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { Building2, GraduationCap, Award, CheckCircle2, ChevronRight, Zap } from 'lucide-react';
 import { EXPERIENCE, EDUCATION, LEADERSHIP } from '@/lib/data';
 
@@ -84,9 +84,13 @@ export const ExperienceSection = () => {
 
   const { scrollYProgress } = useScroll({
     target: trackRef,
-    offset: ['start 75%', 'end 65%'],
+    offset: ['start 85%', 'end 65%'],
   });
-  const lineScaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const lineScaleY = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   return (
     <section
@@ -98,7 +102,7 @@ export const ExperienceSection = () => {
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.1 }}
+          viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.4 }}
           className="mb-16 sm:mb-20"
         >
@@ -129,11 +133,11 @@ export const ExperienceSection = () => {
           {/* Mobile Left Vertical Track */}
           <div
             aria-hidden="true"
-            className="md:hidden absolute left-4 top-0 bottom-0 w-[2px] bg-[#2f355c]/20"
+            className="md:hidden absolute left-[11px] top-2 bottom-2 w-[2px] bg-[#2f355c]/20"
           />
 
           {/* Milestones */}
-          <div className="relative z-10 flex flex-col gap-12 md:gap-16">
+          <div className="relative z-10 flex flex-col gap-10 md:gap-16">
             {TIMELINE_MILESTONES.map((m) => {
               const Icon =
                 m.icon === 'work' ? Building2 : m.icon === 'award' ? Award : GraduationCap;
@@ -142,16 +146,22 @@ export const ExperienceSection = () => {
               return (
                 <motion.div
                   key={m.year + m.title}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.45 }}
+                  viewport={{ once: true, amount: 'some' }}
+                  transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
                   className="relative grid grid-cols-1 md:grid-cols-2 items-center"
                 >
-                  {/* Mobile Node Dot */}
+                  {/* Mobile Node Dot + Horizontal Tick */}
                   <div
-                    className={`md:hidden absolute left-[9px] top-7 w-3.5 h-3.5 rounded-full border-2 border-white z-20 ${
-                      m.isCurrent ? 'bg-[#e7472b] scale-125' : 'bg-[#2f355c]'
+                    className={`md:hidden absolute left-[5px] top-7 w-3.5 h-3.5 rounded-full border-2 border-white shadow-sm z-20 ${
+                      m.isCurrent ? 'bg-[#e7472b] scale-115' : 'bg-[#2f355c]'
+                    }`}
+                  />
+                  <div
+                    aria-hidden="true"
+                    className={`md:hidden absolute left-[18px] top-[34px] w-4 h-[1.5px] z-10 ${
+                      m.isCurrent ? 'bg-[#e7472b]/65' : 'bg-[#2f355c]/30'
                     }`}
                   />
 
@@ -204,7 +214,7 @@ export const ExperienceSection = () => {
 
                   {/* Content Card */}
                   <div
-                    className={`pl-12 md:pl-0 row-start-1 ${
+                    className={`pl-9 md:pl-0 row-start-1 ${
                       isLeft
                         ? 'md:col-start-1 md:pr-10 lg:pr-12 md:text-right'
                         : 'md:col-start-2 md:pl-10 lg:pl-12 md:text-left'
@@ -268,7 +278,7 @@ export const ExperienceSection = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.1 }}
+          viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.5 }}
           className="mt-16 bg-white border border-[#2f355c]/18 rounded-[2px] p-6 sm:p-10 shadow-[0_24px_60px_-36px_rgba(47,53,92,0.28)]"
         >
@@ -308,8 +318,8 @@ export const ExperienceSection = () => {
                       : 'bg-[#f7f5f1] border-[#2f355c]/12 text-[#2f355c] hover:border-[#e7472b]'
                   }`}
                 >
-                  <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.2em] mb-1.5 opacity-80">
-                    <span>Domain 0{idx + 1}</span>
+                  <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.18em] mb-1.5 opacity-80">
+                    <span className="whitespace-nowrap">Domain&nbsp;0{idx + 1}</span>
                     {active && <Zap size={12} className="text-[#f6bd8f]" />}
                   </div>
                   <p className="text-xs font-medium leading-snug line-clamp-2">{area.title}</p>
@@ -322,20 +332,30 @@ export const ExperienceSection = () => {
             role="tabpanel"
             id={`impact-panel-${activeTab}`}
             aria-labelledby={`impact-tab-${activeTab}`}
-            className="p-5 sm:p-7 bg-[#f7f5f1] border-l-2 border-[#e7472b]"
+            className="p-5 sm:p-7 bg-[#f7f5f1] border-l-2 border-[#e7472b] overflow-hidden"
           >
-            <h4 className="text-sm font-mono font-bold text-[#2f355c] flex items-center gap-2 mb-4">
-              <ChevronRight size={15} className="text-[#e7472b]" />
-              {exp.impactAreas[activeTab].title}
-            </h4>
-            <div className="space-y-3">
-              {exp.impactAreas[activeTab].points.map((pt, i) => (
-                <div key={i} className="flex items-start gap-3 text-sm text-[#2f355c]/90 font-light leading-relaxed">
-                  <CheckCircle2 size={16} className="text-[#e7472b] shrink-0 mt-0.5" />
-                  <span>{pt}</span>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeTab}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <h4 className="text-sm font-mono font-bold text-[#2f355c] flex items-center gap-2 mb-4">
+                  <ChevronRight size={15} className="text-[#e7472b] shrink-0" />
+                  {exp.impactAreas[activeTab].title}
+                </h4>
+                <div className="space-y-3">
+                  {exp.impactAreas[activeTab].points.map((pt, i) => (
+                    <div key={i} className="flex items-start gap-3 text-sm text-[#2f355c]/90 font-light leading-relaxed">
+                      <CheckCircle2 size={16} className="text-[#e7472b] shrink-0 mt-0.5" />
+                      <span>{pt}</span>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
 
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-6 mt-6 border-t border-[#2f355c]/10">

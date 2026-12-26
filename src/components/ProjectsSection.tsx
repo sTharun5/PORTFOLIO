@@ -82,7 +82,7 @@ export const ProjectsSection = () => {
                 02 / Selected Systems
               </p>
               <h2 className="text-2xl sm:text-[2rem] font-bold uppercase tracking-[0.16em] text-[#000000] leading-tight">
-                Things, I Worked On
+                Things I Worked On
               </h2>
             </div>
 
@@ -182,9 +182,15 @@ export const ProjectsSection = () => {
                     </div>
 
                     {/* Title */}
-                    <h3 className="text-[1.35rem] font-normal text-[#000000] group-hover:text-[#2f355c] tracking-[0.06em] leading-snug mb-3.5 transition-colors">
+                    <h3 className="text-[1.35rem] font-normal text-[#000000] group-hover:text-[#2f355c] tracking-[0.06em] leading-snug mb-3 transition-colors">
                       {project.title}
                     </h3>
+
+                    {project.metrics && (
+                      <span className="inline-block mb-3 px-2 py-0.5 bg-[#e7472b]/8 border border-[#e7472b]/25 rounded-[2px] text-[10px] font-mono font-semibold uppercase tracking-[0.12em] text-[#e7472b]">
+                        {project.metrics}
+                      </span>
+                    )}
 
                     {/* Concise Editorial Copy */}
                     <p className="text-[14px] font-light text-[#2f355c]/85 leading-[1.7] tracking-[0.025em] line-clamp-4">
@@ -201,8 +207,8 @@ export const ProjectsSection = () => {
                     </div>
 
                     <div className="flex items-center justify-between pt-3 border-t border-[#2f355c]/8">
-                      <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#2f355c]/60 group-hover:text-[#e7472b] transition-colors">
-                        {project.metrics || 'Inspect Architecture'}
+                      <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#2f355c]/65 group-hover:text-[#e7472b] transition-colors">
+                        Inspect Architecture
                       </span>
                       <ArrowUpRight
                         size={15}
@@ -224,7 +230,7 @@ export const ProjectsSection = () => {
             role="dialog"
             aria-modal="true"
             aria-label={selectedProject.title}
-            className="fixed inset-0 z-[10000] flex items-center justify-center p-4 sm:p-8"
+            className="fixed inset-0 z-[10000] flex items-center justify-center p-4 sm:p-8 lg:p-10"
           >
             <motion.div
               initial={{ opacity: 0 }}
@@ -239,8 +245,8 @@ export const ProjectsSection = () => {
               initial={{ opacity: 0, y: 20, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.97 }}
-              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              className="relative z-10 w-full max-w-2xl max-h-[84vh] overflow-y-auto custom-scrollbar bg-white border border-[#2f355c]/20 rounded-[2px] shadow-2xl p-7 sm:p-10"
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="relative z-10 w-full max-w-2xl max-h-[82vh] overflow-y-auto custom-scrollbar bg-white border border-[#2f355c]/20 rounded-[2px] shadow-2xl p-6 sm:p-9 my-auto"
             >
               <button
                 onClick={() => setSelectedProject(null)}

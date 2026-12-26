@@ -117,8 +117,8 @@ export const ContactSection = () => {
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.5 }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.45 }}
           className="mb-12"
         >
           <p className="text-[11px] font-mono uppercase tracking-[0.26em] text-[#e7472b] mb-2">

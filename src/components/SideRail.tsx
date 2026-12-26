@@ -23,11 +23,15 @@ export const SideRail = () => {
       aria-label="Quick navigation and social links"
       className="no-print hidden lg:flex fixed left-0 top-0 bottom-0 w-16 xl:w-20 flex-col items-center justify-between py-24 pb-0 z-30 pointer-events-none"
     >
-      {/* Top Vertical Back-to-Top Link */}
+      {/* Top Vertical Back-to-Top Link — fades in once scrolled */}
       <button
         onClick={scrollToTop}
-        className={`pointer-events-auto group flex flex-col items-center gap-3 text-[#2f355c] hover:text-[#e7472b] transition-all duration-300 cursor-pointer ${
-          showTop ? 'opacity-100 translate-y-0' : 'opacity-65 hover:opacity-100'
+        tabIndex={showTop ? 0 : -1}
+        aria-hidden={!showTop}
+        className={`group flex flex-col items-center gap-3 text-[#2f355c] hover:text-[#e7472b] transition-all duration-300 cursor-pointer ${
+          showTop
+            ? 'pointer-events-auto opacity-100 translate-y-0'
+            : 'pointer-events-none opacity-0 -translate-y-2'
         }`}
         aria-label="Scroll back to top"
       >
