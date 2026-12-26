@@ -274,7 +274,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ onOpenResume }) 
             </div>
 
             {/* Results List */}
-            <div className="max-h-[340px] overflow-y-auto custom-scrollbar p-2">
+            <div className="max-h-[440px] overflow-y-auto custom-scrollbar p-2">
               {filtered.length === 0 ? (
                 <p className="text-xs font-mono text-[#4a5070] text-center py-8">
                   No matching commands for &ldquo;{query}&rdquo;

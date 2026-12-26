@@ -34,7 +34,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
           role="dialog"
           aria-modal="true"
           aria-label="Official Resume"
-          className="fixed inset-0 z-[10000] flex items-center justify-center p-3 sm:p-8"
+          className="fixed inset-0 z-[10000] flex items-center justify-center p-4 sm:p-8 lg:p-10"
         >
           <motion.div
             initial={{ opacity: 0 }}
@@ -51,7 +51,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 18 }}
             transition={{ type: 'spring', damping: 28, stiffness: 320 }}
-            className="relative w-full max-w-4xl max-h-[92vh] bg-white border border-[#2f355c]/25 rounded-[2px] shadow-2xl flex flex-col overflow-hidden text-[#2f355c]"
+            className="relative w-full max-w-4xl max-h-[84vh] bg-white border border-[#2f355c]/25 rounded-[2px] shadow-2xl flex flex-col overflow-hidden text-[#2f355c] my-auto"
           >
             {/* Header Toolbar */}
             <div className="no-print flex items-center justify-between px-6 py-4 bg-[#f7f5f1] border-b border-[#2f355c]/14 shrink-0">

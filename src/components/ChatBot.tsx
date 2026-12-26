@@ -16,6 +16,8 @@ import {
   Sparkles,
   CheckCircle2,
   MessageSquare,
+  Copy,
+  Check,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { PERSONAL_INFO } from '@/lib/data';
@@ -120,6 +122,17 @@ const ActionCard = ({
 
 const MessageBubble = ({ msg }: { msg: Message }) => {
   const isAssistant = msg.role === 'assistant';
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(msg.content);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // ignore clipboard errors
+    }
+  };
 
   const renderContent = (content: string) => {
     const urlRegex = /(https?:\/\/[^\s\)]+|\/[^\s\)]+\.(?:pdf|png|jpg))/g;
@@ -201,6 +214,18 @@ const MessageBubble = ({ msg }: { msg: Message }) => {
           {isAssistant ? <Zap size={11} /> : <User size={11} />}
         </div>
         <span>{isAssistant ? 'Vortex AI' : 'You'}</span>
+        {isAssistant && msg.content.trim().length > 0 && (
+          <button
+            type="button"
+            onClick={handleCopy}
+            className="ml-1 inline-flex items-center gap-1 text-[9px] text-[#4a5070] hover:text-[#e7472b] transition-colors cursor-pointer"
+            aria-label="Copy response"
+            title="Copy response"
+          >
+            {copied ? <Check size={10} className="text-emerald-600" /> : <Copy size={10} />}
+            <span>{copied ? 'Copied' : 'Copy'}</span>
+          </button>
+        )}
       </div>
 
       <div
@@ -269,6 +294,16 @@ export const ChatBot = () => {
       scrollRef.current.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' });
     }
   }, [messages, isOpen, isLoading]);
+
+  // Close ChatBot drawer on Escape
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen]);
 
   const handleSend = async (overridePrompt?: string) => {
     const textToSend = overridePrompt || input;
@@ -455,16 +490,21 @@ export const ChatBot = () => {
 
       {/* Editorial Floating Launcher Button */}
       {!isOpen && (
-        <div className="pointer-events-auto absolute bottom-4 right-4 sm:bottom-5 sm:right-5">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.88, y: 12 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.35, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="pointer-events-auto absolute bottom-3 right-3 sm:bottom-5 sm:right-5"
+        >
           <button
             onClick={() => setIsOpen(true)}
-            className="btn-editorial-primary flex items-center gap-2 p-3 sm:px-3.5 sm:py-2.5 shadow-[0_10px_28px_rgba(47,53,92,0.28)] text-[10px] font-mono font-bold uppercase tracking-[0.18em] cursor-pointer"
+            className="btn-editorial-primary flex items-center gap-2 p-2.5 sm:px-3.5 sm:py-2.5 border border-white/80 shadow-[0_10px_28px_rgba(47,53,92,0.3)] text-[10px] font-mono font-bold uppercase tracking-[0.18em] cursor-pointer"
             aria-label="Ask Vortex AI"
           >
             <MessageSquare size={14} />
             <span className="hidden sm:inline">Ask AI</span>
           </button>
-        </div>
+        </motion.div>
       )}
     </div>
   );

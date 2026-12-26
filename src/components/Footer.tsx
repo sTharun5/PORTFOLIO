@@ -1,14 +1,21 @@
 'use client';
 
 import React from 'react';
+import { usePathname, useRouter } from 'next/navigation';
 import { Github, Linkedin, Mail, ArrowUp } from 'lucide-react';
 import { PERSONAL_INFO, NAV_ITEMS } from '@/lib/data';
 import { useResume } from './AppProviders';
 
 export const Footer = () => {
   const { openResume } = useResume();
+  const pathname = usePathname();
+  const router = useRouter();
 
   const scrollTo = (id: string) => {
+    if (pathname !== '/') {
+      router.push(`/#${id}`);
+      return;
+    }
     const el = document.getElementById(id);
     if (el) {
       const yOffset = -72;

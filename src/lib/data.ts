@@ -201,7 +201,7 @@ export const FEATURED_PROJECTS = [
     category: 'Full-Stack & Intelligent Workflows',
     isPrimaryResume: true,
     description:
-      'Designed and planned an intelligent on-duty approval ecosystem incorporating automated PDF parsing, OCR verification, fraud detection checks, and multi-tier role-based approval routing.',
+      'Architected an intelligent on-duty approval ecosystem incorporating automated PDF parsing, OCR verification, fraud detection checks, and multi-tier role-based approval routing.',
     architecture:
       'React UI -> Express.js API Gateway -> Python AI OCR & Fraud Engine -> MySQL Database Storage',
     highlights: [
